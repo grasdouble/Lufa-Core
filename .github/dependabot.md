@@ -120,26 +120,18 @@ To test review-first, choose another eligible PR with checks still running and
 confirm it stays open until they pass. GitHub remains the final authority on
 review validity, branch freshness, and merge eligibility.
 
-### Optional GitHub App approval
+### Central GitHub App approval
 
-By default the pilot waits for a human. To test automated approval, register a
-private GitHub App named `Dependabot reviewer` under the organization. Disable
-webhooks and install it on **Lufa-Core only**, with **Pull requests: Read and
-write** and the default metadata access. Do not grant **Contents: Write** or
-add the app to any ruleset bypass list.
+Lufa-Core does not create app tokens or hold the app's private key. The
+[central workflow in Lufa-CICD](https://github.com/grasdouble/Lufa-CICD/actions/workflows/dependabot-reviewer.yml)
+can approve the selected PR after checking eligibility and CI.
 
-Add its Client ID as the Actions variable `DEPENDABOT_REVIEWER_CLIENT_ID` and
-store its generated private key as the Actions secret
-`DEPENDABOT_REVIEWER_PRIVATE_KEY`. Keep `DEPENDABOT_AUTOMATION` scoped to a single
-eligible PR number. Removing the Client ID returns the pilot to human-only
-approval.
-
-The app only approves the exact commit that passed both required CI checks and
-the dependency policy. The merge workflow uses a separate token and requests a
-merge only if GitHub counts the approval and reports the PR as mergeable. The
-workflow does not reuse an app approval for an earlier commit or override a
-request for changes. If GitHub does not count the app approval, leave the PR
-open for a human review rather than changing the ruleset.
+Set `DEPENDABOT_AUTOMATION` to that same PR number in Lufa-Core. The merge
+workflow accepts a valid human approval or an approval from
+`grasdouble-dependabot-reviewer[bot]` on the current commit, and merges only
+when GitHub counts the review and all branch protections pass. Remove
+`DEPENDABOT_AUTOMATION` to stop merging. Do not add the app to a ruleset bypass
+list or copy the central secret to Lufa-Core.
 
 ### Disabling Specific Updates
 
