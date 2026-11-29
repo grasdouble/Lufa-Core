@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.9
+
+### Patch Changes
+
+- 0d5feec: chore: remove the shared restrictions on Git operations from the agent rules.
+
 ## 1.1.8
 
 ### Patch Changes
