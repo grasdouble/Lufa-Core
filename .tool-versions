@@ -1,3 +1,2 @@
-# node version is managed bu the cloud provider (not override without check it)
-nodejs 24.20.0
-pnpm 12.5.1
+pnpm 12.17.0
+nodejs 26.13.0
