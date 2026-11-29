@@ -1,5 +1,11 @@
 # @grasdouble/lufa_config_eslint
 
+## 0.1.16
+
+### Patch Changes
+
+- 9005834: Dependency updates
+
 ## 0.1.15
 
 ### Patch Changes
