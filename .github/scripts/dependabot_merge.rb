@@ -10,7 +10,7 @@ module DependabotMerge
   REQUIRED_CHECKS = %w[Check-lint validate-changesets].freeze
   DIRECT_TYPES = %w[direct:development direct:production].freeze
   SECTIONS = %w[dependencies devDependencies optionalDependencies].freeze
-  VERSION = /\A[1-9]\d*\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\z/
+  VERSION = /\A(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\z/
   MANIFEST = %r{\A(?:packages/(?:[^/]+/)+)?package\.json\z}
 
   def self.dependency_commit(commits, base_sha, head_sha, number)
@@ -71,8 +71,13 @@ module DependabotMerge
     changed.all? do |key|
       from = before[key]
       to = after[key]
-      VERSION.match?(from) && VERSION.match?(to) &&
-        from.split('.', 2).first == to.split('.', 2).first && (from.split('.').map(&:to_i) <=> to.split('.').map(&:to_i)).negative?
+      next false unless VERSION.match?(from) && VERSION.match?(to)
+
+      old_version = from.split('.').map(&:to_i)
+      new_version = to.split('.').map(&:to_i)
+      next false if old_version.first.zero? && old_version[1] != new_version[1]
+
+      old_version.first == new_version.first && (old_version <=> new_version).negative?
     end
   end
 

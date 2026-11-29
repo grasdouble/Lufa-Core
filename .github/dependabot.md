@@ -109,11 +109,13 @@ Either event can be the last prerequisite; an approval does not rerun CI.
 Scheduled reconciliation also finds PRs that were ready before the workflow
 was deployed, or whose review or CI state was not yet visible after an event.
 
-Only direct npm updates from one stable version at or above `1.0.0` to a patch or
-minor qualify. Every changed direct version in the pnpm workspaces is checked
-against the lockfile. The only additional commit accepted is the generated
-`.changeset/dependabot-pr-<number>.md` commit from GitHub Actions. Major updates,
-`0.x`, GitHub Actions updates, and other changes still need a manual merge.
+Only direct npm updates between stable releases qualify: patch or minor
+updates at `1.0.0` and above, and patch updates only on `0.x`. Every changed
+direct version in the pnpm workspaces is checked against the lockfile. The
+only additional commit accepted is the generated
+`.changeset/dependabot-pr-<number>.md` commit from GitHub Actions. Major
+updates, `0.x` minor updates, prereleases, and GitHub Actions updates still
+need a manual merge.
 
 ### Central GitHub App approval
 

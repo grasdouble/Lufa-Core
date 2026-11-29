@@ -34,8 +34,15 @@ class DependabotMergeTest < Minitest::Test
     after = lock('tool' => '4.3.5(peer@2.0.0)')
     assert DependabotMerge.eligible_versions?(metadata('tool'), before, after)
     refute DependabotMerge.eligible_versions?(metadata('tool'), before, lock('tool' => '5.0.0'))
-    refute DependabotMerge.eligible_versions?(metadata('tool'), lock('tool' => '0.2.0'), lock('tool' => '0.2.1'))
     refute DependabotMerge.eligible_versions?(metadata('tool'), before, lock('tool' => '4.3.5-rc.1'))
+  end
+
+  def test_allows_only_increasing_stable_patches_for_zero_major_versions
+    before = lock('tool' => '0.5.7')
+    assert DependabotMerge.eligible_versions?(metadata('tool'), before, lock('tool' => '0.5.8'))
+    %w[0.5.6 0.6.0 1.0.0 0.5.8-rc.1].each do |version|
+      refute DependabotMerge.eligible_versions?(metadata('tool'), before, lock('tool' => version))
+    end
   end
 
   def test_rejects_a_major_in_another_importer_of_a_targeted_package
