@@ -1,7 +1,34 @@
 require 'minitest/autorun'
+require 'minitest/mock'
 require_relative 'dependabot_merge'
 
 class DependabotMergeTest < Minitest::Test
+  def test_an_automatic_scan_considers_every_same_repository_dependabot_update
+    merger = DependabotMerge
+    repository = 'grasdouble/Lufa-Core'
+    pr = {
+      'state' => 'open', 'draft' => false, 'user' => { 'login' => 'dependabot[bot]' },
+      'base' => { 'ref' => 'main' }, 'head' => {
+        'ref' => 'dependabot/npm_and_yarn/example', 'repo' => { 'full_name' => repository }
+      }
+    }
+    fork = pr.merge('number' => 1, 'head' => pr['head'].merge('repo' => { 'full_name' => 'someone/Lufa-Core' }))
+    pages = [[fork, pr.merge('number' => 2)], [pr.merge('number' => 3)]]
+    checks = %w[Check-lint validate-changesets].map { |name| { 'context' => name, 'integration_id' => 15_368 } }
+    rules = [
+      { 'type' => 'pull_request', 'parameters' => { 'required_approving_review_count' => 1 } },
+      { 'type' => 'required_status_checks', 'parameters' => {
+        'strict_required_status_checks_policy' => true, 'required_status_checks' => checks
+      } }
+    ]
+    gh = ->(*args) { JSON.generate(args.last == '--slurp' ? pages : rules) }
+    selected = []
+    merger.stub(:gh, gh) do
+      merger.stub(:merge, ->(repo, number) { selected << [repo, number] }) { merger.run(repository) }
+    end
+    assert_equal [[repository, 2], [repository, 3]], selected
+  end
+
   def test_checks_every_importer_and_uses_locked_versions_instead_of_stale_metadata
     before = lock('tool' => '4.1.17(peer@1.0.0)')
     after = lock('tool' => '4.3.5(peer@2.0.0)')

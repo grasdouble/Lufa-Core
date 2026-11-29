@@ -9,9 +9,10 @@ permissions: {}
 jobs:
   signal:
     if: >-
-      vars.DEPENDABOT_AUTOMATION != '' &&
-      format('{0}', github.event.pull_request.number) == vars.DEPENDABOT_AUTOMATION &&
+      github.repository == 'grasdouble/Lufa-Core' &&
       github.event.pull_request.base.ref == 'main' &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      startsWith(github.event.pull_request.head.ref, 'dependabot/npm_and_yarn/') &&
       github.event.pull_request.user.login == 'dependabot[bot]' &&
       github.event.review.state == 'approved'
     runs-on: ubuntu-latest

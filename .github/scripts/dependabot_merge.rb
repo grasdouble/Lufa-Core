@@ -132,23 +132,28 @@ module DependabotMerge
     JSON.parse(response).fetch('data').fetch('repository').fetch('pullRequest')
   end
 
-  def self.run(repository, scope)
-    return unless /\A[1-9]\d*\z/.match?(scope)
+  def self.target?(pr, repository)
+    pr.values_at('state', 'draft') == ['open', false] && pr.dig('user', 'login') == BOT &&
+      pr.dig('base', 'ref') == 'main' && pr.dig('head', 'repo', 'full_name') == repository &&
+      pr.dig('head', 'ref').start_with?('dependabot/npm_and_yarn/')
+  end
 
-    number = scope.to_i
+  def self.run(repository)
+    rules = api(repository, 'rules/branches/main?per_page=100')
+    abort 'Merge blocked: main does not require the expected review and strict Lufa CI checks.' unless protected?(rules)
+
+    pages = api(repository, 'pulls?state=open&base=main&per_page=100', '--paginate', '--slurp')
+    pages.flatten(1).each do |pr|
+      merge(repository, pr.fetch('number')) if target?(pr, repository)
+    end
+  end
+
+  def self.merge(repository, number)
     path = "pulls/#{number}"
     pr = api(repository, path)
-    return unless pr.values_at('state', 'draft') == ['open', false] && pr.dig('user', 'login') == BOT &&
-                  pr.dig('base', 'ref') == 'main' && pr.dig('head', 'repo', 'full_name') == repository &&
-                  pr.dig('head', 'ref').start_with?('dependabot/npm_and_yarn/')
+    return unless target?(pr, repository) && (1..2).cover?(pr['commits'])
 
     sha = pr.dig('head', 'sha')
-    return unless (1..2).cover?(pr['commits'])
-
-    rules = api(repository, 'rules/branches/main?per_page=100')
-    unless protected?(rules)
-      abort 'Pilot blocked: main does not require the expected review and strict Lufa CI checks.'
-    end
 
     merge_state = review_state(repository, number)
     return unless merge_state['headRefOid'] == sha
@@ -190,5 +195,5 @@ module DependabotMerge
 end
 
 if $PROGRAM_NAME == __FILE__
-  DependabotMerge.run(ENV.fetch('GITHUB_REPOSITORY'), ENV.fetch('DEPENDABOT_AUTOMATION'))
+  DependabotMerge.run(ENV.fetch('GITHUB_REPOSITORY'))
 end
