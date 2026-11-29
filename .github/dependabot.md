@@ -123,6 +123,10 @@ Lufa-Core does not create app tokens or hold the app's private key. The
 [central workflow in Lufa-CICD](https://github.com/grasdouble/Lufa-CICD/actions/workflows/dependabot-reviewer.yml)
 approves eligible open PRs after checking their CI.
 
+The local merge workflow calls the shared Lufa-CICD workflow, which reads the
+same [repository policy](https://github.com/grasdouble/Lufa-CICD/blob/main/scripts/dependabot-repositories.json)
+as the reviewer and verifies the active ruleset before merging.
+
 The merge workflow accepts a valid human approval or an approval from
 `grasdouble-dependabot-reviewer[bot]` on the current commit, and merges only
 when GitHub counts the review and all branch protections pass. Disable the
