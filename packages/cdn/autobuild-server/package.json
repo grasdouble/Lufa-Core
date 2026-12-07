@@ -54,7 +54,7 @@
     "express": "^5.3.0",
     "express-rate-limit": "^8.7.5",
     "fs-extra": "^11.4.1",
-    "pacote": "^22.0.1"
+    "pacote": "^22.0.2"
   },
   "devDependencies": {
     "@grasdouble/lufa_config_eslint": "workspace:^",
