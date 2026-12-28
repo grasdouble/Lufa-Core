@@ -16,7 +16,7 @@
     ]
   },
   "devDependencies": {
-    "sort-package-json": "^4.1.0"
+    "sort-package-json": "^4.2.1"
   },
   "publishConfig": {
     "access": "public",
