@@ -30,7 +30,7 @@ jobs:
         uses: grasdouble/Lufa-CICD/actions/setup-node-pnpm@setup-node-pnpm-v1
         with:
           node-version-file: '.tool-versions'
-          github-token: ${{ secrets.LUFA_CI_SECRET_WRITE }}
+          github-token: ${{ github.token }}
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
@@ -40,5 +40,8 @@ jobs:
 
       - name: Version or publish packages
         uses: grasdouble/Lufa-CICD/actions/changesets-release@changesets-release-v2
+        env:
+          # Publishing uses the write PAT; install and build above only get the job token.
+          NODE_AUTH_TOKEN: ${{ secrets.LUFA_CI_SECRET_WRITE }}
         with:
           release-token: ${{ secrets.LUFA_CI_SECRET_WRITE }}
