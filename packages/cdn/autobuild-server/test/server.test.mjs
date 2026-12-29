@@ -407,17 +407,18 @@ test('packages are served from a cache below a dot-directory, except the complet
   assert.equal((await request('/demo@1.0.0/.lufa-complete')).status, 404);
 });
 
-test('only exact versions are cached as immutable, and every response disables sniffing', async (t) => {
+test('package files are always revalidated, and every response disables sniffing', async (t) => {
   const { root } = await fixture(t);
   const load = await stubLoader({ 'index.js': 'root' }, { exports: './index.js' });
   const { request } = await serve(t, { cdnDir: root, githubToken: 'test', load });
-  for (const version of ['1.0.0', '1.0.0-rc.1']) {
-    const response = await request(`/demo@${version}`);
-    assert.equal(response.headers.get('cache-control'), 'public, max-age=31536000, immutable', version);
-    assert.equal(response.headers.get('x-content-type-options'), 'nosniff');
+  // A response a browser reuses without asking would also be replayed without its CORS headers.
+  for (const version of ['1.0.0', '1.0.0-rc.1', 'latest']) {
+    for (const headers of [{}, { Origin: 'http://localhost:5173' }]) {
+      const response = await request(`/demo@${version}`, headers);
+      assert.equal(response.headers.get('cache-control'), 'public, max-age=0', version);
+      assert.equal(response.headers.get('x-content-type-options'), 'nosniff');
+    }
   }
-  for (const version of ['latest', '5', '1.0', '1.0.x'])
-    assert.equal((await request(`/demo@${version}`)).headers.get('cache-control'), 'public, max-age=0', version);
   const missing = await request('/demo@1.0.0/missing');
   assert.equal(missing.status, 404);
   assert.equal(missing.headers.get('cache-control'), null);

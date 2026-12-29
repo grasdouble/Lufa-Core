@@ -104,7 +104,7 @@ GET /grasdouble/lufa_config_eslint@0.1.8/react
 
 Scopes must start with `@`; `grasdouble` is accepted as an alias of `@grasdouble`. Versions can be exact versions, tags or ranges supported by the URL format. Versions that look like tarball files are rejected.
 
-Exact versions are served with `Cache-Control: public, max-age=31536000, immutable`. Tags and ranges are revalidated on every request.
+Package files are served with `Cache-Control: public, max-age=0`, so browsers revalidate them on every use. A longer lifetime is only safe once `Vary: Origin` reaches clients and requests without an `Origin` header are handled: otherwise a browser can reuse a response that lacks the CORS headers.
 
 | Status | Meaning                                                        |
 | ------ | -------------------------------------------------------------- |
