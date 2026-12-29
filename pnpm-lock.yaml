@@ -269,9 +269,6 @@ importers:
       typescript:
         specifier: ^7.1.2
         version: 7.1.2
-      typescript-eslint:
-        specifier: ^8.77.0
-        version: 8.77.0(eslint@10.17.0(supports-color@5.5.0))(supports-color@5.5.0)(typescript@7.1.2)
 
   packages/config/agents:
     devDependencies:
@@ -3698,24 +3695,6 @@ snapshots:
       - supports-color
       - tsrs
 
-  '@typescript-eslint/eslint-plugin@8.77.0(@typescript-eslint/parser@8.77.0(eslint@10.17.0(supports-color@5.5.0))(supports-color@5.5.0)(typescript@7.1.2))(eslint@10.17.0(supports-color@5.5.0))(supports-color@5.5.0)(typescript@7.1.2)':
-    dependencies:
-      '@eslint-community/regexpp': 4.12.2
-      '@typescript-eslint/parser': 8.77.0(eslint@10.17.0(supports-color@5.5.0))(supports-color@5.5.0)(typescript@7.1.2)
-      '@typescript-eslint/scope-manager': 8.77.0
-      '@typescript-eslint/type-utils': 8.77.0(eslint@10.17.0(supports-color@5.5.0))(supports-color@5.5.0)(typescript@7.1.2)
-      '@typescript-eslint/utils': 8.77.0(eslint@10.17.0(supports-color@5.5.0))(supports-color@5.5.0)(typescript@7.1.2)
-      '@typescript-eslint/visitor-keys': 8.77.0
-      eslint: 10.17.0(supports-color@5.5.0)
-      ignore: 7.0.14
-      natural-compare: 1.4.0
-      ts-api-utils: 2.5.0(typescript@7.1.2)
-      typescript: 7.1.2
-    transitivePeerDependencies:
-      - '@typescript/native'
-      - supports-color
-      - tsrs
-
   '@typescript-eslint/parser@8.77.0(eslint@10.17.0(supports-color@5.5.0))(supports-color@5.5.0)(typescript@6.0.3)':
     dependencies:
       '@typescript-eslint/scope-manager': 8.77.0
@@ -3730,35 +3709,12 @@ snapshots:
       - supports-color
       - tsrs
 
-  '@typescript-eslint/parser@8.77.0(eslint@10.17.0(supports-color@5.5.0))(supports-color@5.5.0)(typescript@7.1.2)':
-    dependencies:
-      '@typescript-eslint/scope-manager': 8.77.0
-      '@typescript-eslint/types': 8.77.0
-      '@typescript-eslint/typescript-estree': 8.77.0(supports-color@5.5.0)(typescript@7.1.2)
-      '@typescript-eslint/visitor-keys': 8.77.0
-      debug: 4.4.3(supports-color@5.5.0)
-      eslint: 10.17.0(supports-color@5.5.0)
-      typescript: 7.1.2
-    transitivePeerDependencies:
-      - '@typescript/native'
-      - supports-color
-      - tsrs
-
   '@typescript-eslint/project-service@8.77.0(supports-color@5.5.0)(typescript@6.0.3)':
     dependencies:
       '@typescript-eslint/tsconfig-utils': 8.77.0(typescript@6.0.3)
       '@typescript-eslint/types': 8.77.0
       debug: 4.4.3(supports-color@5.5.0)
       typescript: 6.0.3
-    transitivePeerDependencies:
-      - supports-color
-
-  '@typescript-eslint/project-service@8.77.0(supports-color@5.5.0)(typescript@7.1.2)':
-    dependencies:
-      '@typescript-eslint/tsconfig-utils': 8.77.0(typescript@7.1.2)
-      '@typescript-eslint/types': 8.77.0
-      debug: 4.4.3(supports-color@5.5.0)
-      typescript: 7.1.2
     transitivePeerDependencies:
       - supports-color
 
@@ -3771,10 +3727,6 @@ snapshots:
     dependencies:
       typescript: 6.0.3
 
-  '@typescript-eslint/tsconfig-utils@8.77.0(typescript@7.1.2)':
-    dependencies:
-      typescript: 7.1.2
-
   '@typescript-eslint/type-utils@8.77.0(eslint@10.17.0(supports-color@5.5.0))(supports-color@5.5.0)(typescript@6.0.3)':
     dependencies:
       '@typescript-eslint/types': 8.77.0
@@ -3784,20 +3736,6 @@ snapshots:
       eslint: 10.17.0(supports-color@5.5.0)
       ts-api-utils: 2.5.0(typescript@6.0.3)
       typescript: 6.0.3
-    transitivePeerDependencies:
-      - '@typescript/native'
-      - supports-color
-      - tsrs
-
-  '@typescript-eslint/type-utils@8.77.0(eslint@10.17.0(supports-color@5.5.0))(supports-color@5.5.0)(typescript@7.1.2)':
-    dependencies:
-      '@typescript-eslint/types': 8.77.0
-      '@typescript-eslint/typescript-estree': 8.77.0(supports-color@5.5.0)(typescript@7.1.2)
-      '@typescript-eslint/utils': 8.77.0(eslint@10.17.0(supports-color@5.5.0))(supports-color@5.5.0)(typescript@7.1.2)
-      debug: 4.4.3(supports-color@5.5.0)
-      eslint: 10.17.0(supports-color@5.5.0)
-      ts-api-utils: 2.5.0(typescript@7.1.2)
-      typescript: 7.1.2
     transitivePeerDependencies:
       - '@typescript/native'
       - supports-color
@@ -3820,21 +3758,6 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@typescript-eslint/typescript-estree@8.77.0(supports-color@5.5.0)(typescript@7.1.2)':
-    dependencies:
-      '@typescript-eslint/project-service': 8.77.0(supports-color@5.5.0)(typescript@7.1.2)
-      '@typescript-eslint/tsconfig-utils': 8.77.0(typescript@7.1.2)
-      '@typescript-eslint/types': 8.77.0
-      '@typescript-eslint/visitor-keys': 8.77.0
-      debug: 4.4.3(supports-color@5.5.0)
-      minimatch: 11.0.28
-      semver: 7.8.6
-      tinyglobby: 0.2.17
-      ts-api-utils: 2.5.0(typescript@7.1.2)
-      typescript: 7.1.2
-    transitivePeerDependencies:
-      - supports-color
-
   '@typescript-eslint/utils@8.77.0(eslint@10.17.0(supports-color@5.5.0))(supports-color@5.5.0)(typescript@6.0.3)':
     dependencies:
       '@eslint-community/eslint-utils': 4.10.1(eslint@10.17.0(supports-color@5.5.0))
@@ -3843,19 +3766,6 @@ snapshots:
       '@typescript-eslint/typescript-estree': 8.77.0(supports-color@5.5.0)(typescript@6.0.3)
       eslint: 10.17.0(supports-color@5.5.0)
       typescript: 6.0.3
-    transitivePeerDependencies:
-      - '@typescript/native'
-      - supports-color
-      - tsrs
-
-  '@typescript-eslint/utils@8.77.0(eslint@10.17.0(supports-color@5.5.0))(supports-color@5.5.0)(typescript@7.1.2)':
-    dependencies:
-      '@eslint-community/eslint-utils': 4.10.1(eslint@10.17.0(supports-color@5.5.0))
-      '@typescript-eslint/scope-manager': 8.77.0
-      '@typescript-eslint/types': 8.77.0
-      '@typescript-eslint/typescript-estree': 8.77.0(supports-color@5.5.0)(typescript@7.1.2)
-      eslint: 10.17.0(supports-color@5.5.0)
-      typescript: 7.1.2
     transitivePeerDependencies:
       - '@typescript/native'
       - supports-color
@@ -5710,10 +5620,6 @@ snapshots:
     dependencies:
       typescript: 6.0.3
 
-  ts-api-utils@2.5.0(typescript@7.1.2):
-    dependencies:
-      typescript: 7.1.2
-
   tsx@4.23.16:
     dependencies:
       esbuild: 0.28.2
@@ -5778,19 +5684,6 @@ snapshots:
       '@typescript-eslint/utils': 8.77.0(eslint@10.17.0(supports-color@5.5.0))(supports-color@5.5.0)(typescript@6.0.3)
       eslint: 10.17.0(supports-color@5.5.0)
       typescript: 6.0.3
-    transitivePeerDependencies:
-      - '@typescript/native'
-      - supports-color
-      - tsrs
-
-  typescript-eslint@8.77.0(eslint@10.17.0(supports-color@5.5.0))(supports-color@5.5.0)(typescript@7.1.2):
-    dependencies:
-      '@typescript-eslint/eslint-plugin': 8.77.0(@typescript-eslint/parser@8.77.0(eslint@10.17.0(supports-color@5.5.0))(supports-color@5.5.0)(typescript@7.1.2))(eslint@10.17.0(supports-color@5.5.0))(supports-color@5.5.0)(typescript@7.1.2)
-      '@typescript-eslint/parser': 8.77.0(eslint@10.17.0(supports-color@5.5.0))(supports-color@5.5.0)(typescript@7.1.2)
-      '@typescript-eslint/typescript-estree': 8.77.0(supports-color@5.5.0)(typescript@7.1.2)
-      '@typescript-eslint/utils': 8.77.0(eslint@10.17.0(supports-color@5.5.0))(supports-color@5.5.0)(typescript@7.1.2)
-      eslint: 10.17.0(supports-color@5.5.0)
-      typescript: 7.1.2
     transitivePeerDependencies:
       - '@typescript/native'
       - supports-color
