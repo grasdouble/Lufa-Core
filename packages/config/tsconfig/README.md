@@ -92,15 +92,14 @@ These options are set in `base.json` and inherited by all presets:
 
 ## Customization
 
-Local overrides go in your project's `tsconfig.json`:
+Local overrides go in your project's `tsconfig.json`. For example, a path alias, resolved relative to the `tsconfig.json` that declares it (`baseUrl` is not needed; TypeScript 6 deprecates it and TypeScript 7 removed it):
 
 ```json
 {
   "extends": "@grasdouble/lufa_config_tsconfig/react-app.json",
   "compilerOptions": {
-    "baseUrl": "./src",
     "paths": {
-      "@/*": ["./*"]
+      "@/*": ["./src/*"]
     }
   }
 }
