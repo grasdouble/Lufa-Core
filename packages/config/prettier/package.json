@@ -22,6 +22,9 @@
     "README.md",
     "CHANGELOG.md"
   ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
   "lint-staged": {
     "*.{js,mjs}": [
       "prettier --write"

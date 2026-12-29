@@ -24,7 +24,8 @@ export const baseConfig = defineConfig({
         'src/parcel.tsx',
       ],
       thresholds: {
-        autoUpdate: (newThreshold: number) => Math.floor(newThreshold - 1),
+        autoUpdate: (newThreshold: number, previousThreshold: number) =>
+          Math.max(previousThreshold, Math.floor(newThreshold - 1)),
       },
     },
   },

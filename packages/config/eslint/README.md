@@ -75,9 +75,9 @@ export default [
 ### `basic`
 
 - `@eslint/js` recommended
-- `typescript-eslint` strict + stylistic type-checked rules
+- `typescript-eslint` recommended + stylistic type-checked rules for `.ts`, `.tsx`, `.mts` and `.cts` files
 - `eslint-config-prettier` (disables style rules that conflict with Prettier)
-- Ignores: `dist`, `build`, `node_modules`, `coverage`, `*.config.js/mjs`, `.docusaurus`
+- Ignores: `dist`, `build`, `node_modules`
 
 ### `light`
 
@@ -88,7 +88,7 @@ export default [
 ### `node`
 
 - Everything from `basic`
-- Node.js + ES2021 globals
+- Node.js + ES2021 globals, for JavaScript and TypeScript files
 - `no-console: off` (expected in server-side code)
 - `no-process-exit: warn`
 

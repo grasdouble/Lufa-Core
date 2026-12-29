@@ -7,7 +7,13 @@
     "url": "https://github.com/grasdouble/lufa.git"
   },
   "license": "MIT",
-  "main": "index.js",
+  "exports": {
+    "./basic.mjs": "./basic.mjs",
+    "./light.mjs": "./light.mjs",
+    "./node.mjs": "./node.mjs",
+    "./package.json": "./package.json",
+    "./react.mjs": "./react.mjs"
+  },
   "files": [
     "basic.mjs",
     "light.mjs",
@@ -16,6 +22,9 @@
     "README.md",
     "CHANGELOG.md"
   ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
   "lint-staged": {
     "*.{js,mjs}": [
       "prettier --write"
@@ -34,6 +43,7 @@
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-react-refresh": "^0.5.8",
     "globals": "^17.15.1",
+    "typescript": "^6.0.3",
     "typescript-eslint": "^8.77.0"
   },
   "devDependencies": {

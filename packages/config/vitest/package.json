@@ -22,6 +22,7 @@
     "lint": "eslint .",
     "prettier:check": "prettier --check .",
     "prettier:write": "prettier --write .",
+    "test": "node --test test/*.test.mjs",
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "lint-staged": {
@@ -43,7 +44,6 @@
     "@grasdouble/lufa_config_eslint": "workspace:^",
     "@grasdouble/lufa_config_prettier": "workspace:^",
     "@grasdouble/lufa_config_tsconfig": "workspace:^",
-    "@ianvs/prettier-plugin-sort-imports": "^4.7.1",
     "eslint": "^10.17.0",
     "prettier": "^3.10.3",
     "sort-package-json": "^4.2.1",
@@ -51,7 +51,17 @@
     "vitest": "^5.1.2"
   },
   "peerDependencies": {
+    "@vitest/coverage-v8": "^5.0.0",
+    "happy-dom": "*",
     "vitest": "^5.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@vitest/coverage-v8": {
+      "optional": true
+    },
+    "happy-dom": {
+      "optional": true
+    }
   },
   "publishConfig": {
     "access": "public",

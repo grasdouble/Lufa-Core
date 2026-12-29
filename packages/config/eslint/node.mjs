@@ -9,12 +9,17 @@ export default [
     languageOptions: {
       ecmaVersion: 2022,
       sourceType: 'module',
+      parserOptions: {
+        project: null,
+      },
+    },
+  },
+  {
+    files: ['**/*.{js,mjs,cjs,ts,tsx,mts,cts}'],
+    languageOptions: {
       globals: {
         ...globals.node,
         ...globals.es2021,
-      },
-      parserOptions: {
-        project: null,
       },
     },
     rules: {

@@ -10,8 +10,5 @@
     "lib": ["dom", "dom.iterable", "esnext"],
     "declaration": true,
     "declarationMap": true
-  },
-  "rules": {
-    "noImplicitAny": true
   }
 }
