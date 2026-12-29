@@ -1,5 +1,11 @@
 # @grasdouble/cdn_autobuild-server
 
+## 2.1.3
+
+### Patch Changes
+
+- baeaadd: chore: remove the unused `typescript-eslint` dev dependency; linting comes from `@grasdouble/lufa_config_eslint`.
+
 ## 2.1.2
 
 ### Patch Changes
