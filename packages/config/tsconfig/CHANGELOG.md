@@ -1,5 +1,11 @@
 # @grasdouble/lufa_config_tsconfig
 
+## 0.1.9
+
+### Patch Changes
+
+- baeaadd: docs: remove `baseUrl` from the README path alias example; TypeScript 6 deprecates it and TypeScript 7 removed it.
+
 ## 0.1.8
 
 ### Patch Changes

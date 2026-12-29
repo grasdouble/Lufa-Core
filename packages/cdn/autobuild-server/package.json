@@ -1,6 +1,6 @@
 {
   "name": "@grasdouble/cdn_autobuild-server",
-  "version": "2.1.2",
+  "version": "2.1.3",
   "private": false,
   "description": "Self-fed CDN from npm packages",
   "repository": {
