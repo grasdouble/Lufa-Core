@@ -15,7 +15,7 @@ export default [
     ...tseslint.configs.disableTypeChecked,
   },
   {
-    files: ['**/*.{ts,tsx}'],
+    files: ['**/*.{ts,tsx,mts,cts}'],
     languageOptions: {
       ecmaVersion: 2022,
       globals: globals.browser,

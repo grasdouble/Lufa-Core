@@ -10,13 +10,30 @@ Add as a devDependency:
 pnpm add -D @grasdouble/lufa_config_agents
 ```
 
-Then reference the shared rules in your repo's `AGENTS.md`:
+Add the markers to your repo's `AGENTS.md`, where the shared rules should appear:
 
 ```markdown
-## ⚠️ Read shared Grasdouble rules first
-
-Read and apply: `./node_modules/@grasdouble/lufa_config_agents/AGENTS.shared.md`
+<!-- BEGIN:AGENTS.shared -->
+<!-- END:AGENTS.shared -->
 ```
+
+Add the sync script to the root `package.json`:
+
+```json
+{
+  "scripts": {
+    "sync:agents": "lufa-agents-sync"
+  }
+}
+```
+
+Then run it from the repository root, and again after each package update:
+
+```bash
+pnpm sync:agents
+```
+
+The command replaces everything between the markers. Keep repo-specific rules outside them. Use `lufa-agents-sync --local <path-to-Lufa-Core>` to read the rules from a local clone.
 
 ## What's included
 
@@ -24,10 +41,10 @@ The shared rules cover cross-repo conventions:
 
 - Self-improvement workflow
 - Critical thinking before implementing
-- Git — no commits, no destructive operations
 - Package Manager — always use pnpm
 - RTK — token-optimized CLI
 - TypeScript — never call `tsc` directly
 - Workflow — no planning files in the repo
 - Accessibility — WCAG checklist
+- TDD — test before code
 - Changesets — naming and content conventions

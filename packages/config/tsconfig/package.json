@@ -7,7 +7,21 @@
     "url": "https://github.com/grasdouble/lufa.git"
   },
   "license": "MIT",
+  "files": [
+    "base.json",
+    "node.json",
+    "react-app.json",
+    "react-library.json",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
   "lint-staged": {
+    "*.{js,mjs}": [
+      "prettier --write"
+    ],
     "package.json": [
       "sort-package-json"
     ],
@@ -16,7 +30,8 @@
     ]
   },
   "devDependencies": {
-    "sort-package-json": "^4.2.1"
+    "sort-package-json": "^4.2.1",
+    "typescript": "^6.0.3"
   },
   "publishConfig": {
     "access": "public",

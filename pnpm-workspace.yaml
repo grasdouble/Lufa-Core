@@ -21,6 +21,10 @@ publicHoistPattern:
   - '@storybook/react-vite'
 overrides:
   serialize-javascript: ^7.0.5
+  # tar 7 has unpatched advisories, but pacote 22 still asks for it. pacote cannot extract with tar 8,
+  # so nothing may call pacote.extract: the CDN extracts in packages/cdn/autobuild-server/src/extract.ts.
+  # Remove this override once pacote supports tar 8.
+  'pacote>tar': ^8.0.2
 allowBuilds:
   '@swc/core': true
   '@vscode/vsce-sign': true

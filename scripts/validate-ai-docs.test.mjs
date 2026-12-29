@@ -37,3 +37,14 @@ test('detects drift in shared rules, broken links and pnpm version', async (t) =
   assert.ok(errors.some((error) => error.includes('missing.md')));
   assert.ok(errors.some((error) => error.includes('pnpm')));
 });
+test('detects README tool versions that differ from .tool-versions', async (t) => {
+  const root = await fixture(t);
+  const readme = (node, pnpm) =>
+    `![pnpm](https://img.shields.io/badge/pnpm-${pnpm}-orange)\n- [Node.js](https://nodejs.org/) ${node}.x\n- [pnpm](https://pnpm.io/) ${pnpm}.x\n`;
+  await writeFile(path.join(root, 'README.md'), readme(25, 11));
+  assert.deepEqual(await validateDocs(root), []);
+  await writeFile(path.join(root, 'README.md'), readme(18, 10));
+  const errors = await validateDocs(root);
+  assert.ok(errors.some((error) => /README\.md.*Node\.js 18/.test(error)));
+  assert.ok(errors.some((error) => /README\.md.*pnpm 10/.test(error)));
+});

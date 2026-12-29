@@ -4,9 +4,10 @@ on:
   pull_request:
     types: [opened, synchronize, reopened]
 
+# Pushes use LUFA_CI_SECRET_DEPENDABOT, not the job token.
 permissions:
-  contents: write
-  pull-requests: write
+  contents: read
+  packages: read
 
 jobs:
   add-changeset:
@@ -15,6 +16,7 @@ jobs:
       group: dependabot-changeset-${{ github.event.pull_request.number }}
       cancel-in-progress: false
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: 📥 Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -44,3 +46,4 @@ jobs:
           head-branch: ${{ github.head_ref }}
           pull-request-number: ${{ github.event.pull_request.number }}
           github-token: ${{ secrets.LUFA_CI_SECRET_DEPENDABOT }}
+          changeset-description: 'chore: update dependencies'

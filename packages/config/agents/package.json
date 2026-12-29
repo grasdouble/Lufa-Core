@@ -21,6 +21,9 @@
     "test": "vitest run"
   },
   "lint-staged": {
+    "*.{js,mjs}": [
+      "prettier --write"
+    ],
     "package.json": [
       "sort-package-json"
     ],

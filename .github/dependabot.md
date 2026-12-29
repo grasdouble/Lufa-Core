@@ -58,7 +58,7 @@ CLI version when upgrading the `changesets-release` action.
 
 Each Dependabot PR includes:
 
-- **Conventional commit prefix**: `chore(deps)` for npm or `chore(ci)` for GitHub Actions
+- **Conventional commit prefix**: `chore(deps)` for GitHub Actions and production npm dependencies, `chore(deps-dev)` for development ones
 - **Labels**: Automatically tagged with `dependencies`, `automated`, and `ci/cd` (for Actions)
 - **Changelog**: Links to release notes and commits between versions
 - **Compatibility score**: GitHub's assessment of the update risk

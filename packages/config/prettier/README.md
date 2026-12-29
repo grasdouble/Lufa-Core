@@ -16,6 +16,8 @@ This package provides a single, opinionated [Prettier](https://prettier.io/) con
 pnpm add -D @grasdouble/lufa_config_prettier
 ```
 
+The import-sorting plugin is included; you do not need to install it.
+
 ## Usage
 
 ```js

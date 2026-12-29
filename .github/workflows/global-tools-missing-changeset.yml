@@ -4,16 +4,18 @@ on:
   pull_request:
     types: [opened, synchronize, reopened, labeled]
 
-permissions:
-  contents: read
-  packages: read
-  pull-requests: write
-  id-token: write
+permissions: {}
 
 jobs:
   validate-changesets:
     if: github.head_ref != 'changeset-release/main'
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      packages: read
+    outputs:
+      comment-body: ${{ steps.check-changesets.outputs.comment-body }}
 
     steps:
       - name: 📥 Checkout repository
@@ -21,6 +23,7 @@ jobs:
         with:
           fetch-depth: 0
           ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
 
       - name: 📦 Setup Node.js and pnpm
         uses: grasdouble/Lufa-CICD/actions/setup-node-pnpm@setup-node-pnpm-v1
@@ -39,16 +42,28 @@ jobs:
           head-sha: ${{ github.event.pull_request.head.sha }}
           ignore-markdown: 'false'
 
-      - name: Post Changeset validation comment
-        uses: grasdouble/Lufa-CICD/actions/pr-comment@pr-comment-v1
-        with:
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-          comment-marker: '<!-- changeset-validation-comment -->'
-          comment-body: ${{ steps.check-changesets.outputs.comment-body }}
-
       - name: Fail if Changesets are missing
         if: steps.check-changesets.outputs.missing-count > 0
         run: |
           echo "::error::Missing Changesets for ${{ steps.check-changesets.outputs.missing-count }} package(s)"
           echo "Please create Changesets for all modified packages by running: pnpm changeset"
           exit 1
+
+  # Runs no pull request code, so only this job can write. Fork pull requests get a read-only token.
+  comment:
+    needs: validate-changesets
+    if: >-
+      !cancelled() &&
+      needs.validate-changesets.outputs.comment-body != '' &&
+      github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      pull-requests: write
+    steps:
+      - name: Post Changeset validation comment
+        uses: grasdouble/Lufa-CICD/actions/pr-comment@pr-comment-v1
+        with:
+          github-token: ${{ github.token }}
+          comment-marker: '<!-- changeset-validation-comment -->'
+          comment-body: ${{ needs.validate-changesets.outputs.comment-body }}

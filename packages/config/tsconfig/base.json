@@ -2,7 +2,6 @@
   "$schema": "https://json.schemastore.org/tsconfig",
   "display": "Default",
   "compilerOptions": {
-    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.node.tsbuildinfo",
     "alwaysStrict": true,
     "allowJs": false,
     "allowSyntheticDefaultImports": true,
@@ -27,6 +26,5 @@
     "strictNullChecks": true,
     "strictFunctionTypes": true,
     "strictPropertyInitialization": true
-  },
-  "exclude": ["node_modules"]
+  }
 }

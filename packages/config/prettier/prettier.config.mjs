@@ -1,3 +1,5 @@
+import { fileURLToPath } from 'node:url';
+
 /**
  * @see https://prettier.io/docs/configuration
  * Prettier configuration compatible with ESLint
@@ -5,8 +7,8 @@
  * @type {import("prettier").Config}
  */
 const config = {
-  // Plugins
-  plugins: ['@ianvs/prettier-plugin-sort-imports'],
+  // Resolved from this package: Prettier would look up a bare name in the consuming project
+  plugins: [fileURLToPath(import.meta.resolve('@ianvs/prettier-plugin-sort-imports'))],
 
   // Code style - industry standards compatible with ESLint
   printWidth: 120, // Standard: 80-120 (120 for modern wide screens)

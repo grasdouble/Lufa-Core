@@ -8,17 +8,18 @@ on:
 
 permissions: {}
 
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   Changesets-release:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    # Install, build and checks can read this token; every write uses the release PAT.
     permissions:
-      contents: write
-      packages: write
-      pull-requests: write
-      issues: read
-      checks: read
-      statuses: read
+      contents: read
+      packages: read
     steps:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -37,6 +38,16 @@ jobs:
 
       - name: Build packages
         run: pnpm all:build
+
+      # Direct pushes to main skip the pull request checks.
+      - name: Lint packages
+        run: pnpm all:lint
+
+      - name: Typecheck packages
+        run: pnpm all:typecheck
+
+      - name: Run tests
+        run: pnpm all:test
 
       - name: Version or publish packages
         uses: grasdouble/Lufa-CICD/actions/changesets-release@changesets-release-v2

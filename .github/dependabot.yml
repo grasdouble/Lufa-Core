@@ -22,8 +22,8 @@ updates:
           - 'minor'
           - 'patch'
     open-pull-requests-limit: 5
-    # Use 'increase' as recommended for pnpm workspaces: it preserves existing semver ranges and only bumps
-    # the resolved versions instead of rewriting the range expressions.
+    # 'increase' raises the minimum version in each package.json range to match the new version,
+    # so manifests change together with the lockfile.
     versioning-strategy: increase
     commit-message:
       prefix: 'chore'
