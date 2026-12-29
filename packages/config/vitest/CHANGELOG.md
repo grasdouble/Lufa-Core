@@ -1,5 +1,13 @@
 # @grasdouble/lufa_config_vitest
 
+## 2.0.6
+
+### Patch Changes
+
+- 33ee7cf: Dependency updates
+- 4df1a24: Dependency updates
+- dcd6ddc: Dependency updates
+
 ## 2.0.5
 
 ### Patch Changes

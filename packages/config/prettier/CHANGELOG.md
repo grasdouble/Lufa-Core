@@ -1,5 +1,11 @@
 # @grasdouble/lufa_config_prettier
 
+## 0.1.8
+
+### Patch Changes
+
+- dcd6ddc: Dependency updates
+
 ## 0.1.7
 
 ### Patch Changes
