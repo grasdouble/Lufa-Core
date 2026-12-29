@@ -98,8 +98,8 @@ GET /{:scope}/:name@:version{/:exportPath}
 **Examples:**
 
 ```
-GET /grasdouble/lufa_config_eslint@0.1.8
-GET /grasdouble/lufa_config_eslint@0.1.8/react
+GET /grasdouble/lufa_config_eslint@0.1.18/basic.mjs
+GET /grasdouble/lufa_config_eslint@0.1.18/react.mjs
 ```
 
 Scopes must start with `@`; `grasdouble` is accepted as an alias of `@grasdouble`. Versions can be exact versions, tags or ranges supported by the URL format. Versions that look like tarball files are rejected.
