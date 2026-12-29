@@ -24,9 +24,6 @@ type AppOptions = {
   send?: typeof sendEntry;
 };
 
-// Tags and ranges can move to another release, so only exact versions are safe to cache forever.
-const EXACT_VERSION =
-  /^(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)(?:-(?:0|[1-9]\d*|\d*[a-zA-Z-][a-zA-Z0-9-]*)(?:\.(?:0|[1-9]\d*|\d*[a-zA-Z-][a-zA-Z0-9-]*))*)?$/;
 // npm treats versions with these suffixes as local tarball paths.
 const TARBALL_VERSION = /\.(?:tgz|tar.gz|tar)$/i;
 
@@ -90,10 +87,8 @@ export const createApp = ({
       return;
     }
     // sendEntry already checked containment; the cache path or package may legitimately contain dot-directories.
-    res.sendFile(entry.outputFile, {
-      dotfiles: 'allow',
-      ...(EXACT_VERSION.test(urlVersion) && { maxAge: '1y', immutable: true }),
-    });
+    // No maxAge: the host drops `Vary: Origin`, so a stored response could be replayed without its CORS headers.
+    res.sendFile(entry.outputFile, { dotfiles: 'allow' });
   });
 
   // Express's default 404 page would replace the Content-Security-Policy header.
