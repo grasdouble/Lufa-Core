@@ -255,20 +255,30 @@ Prefix guide:
 
 ## Build & Validation
 
-Run these commands to validate your changes. **Always prefix with `rtk`** (e.g. `rtk pnpm all:lint`).
+Run these commands to validate your changes. **Always prefix with `rtk`** (e.g. `rtk pnpm all:lint`), except typecheck, which uses `rtk proxy` (see the typecheck rule below).
 
-| Scope                      | Command              | From           |
-| -------------------------- | -------------------- | -------------- |
-| All packages — lint        | `pnpm all:lint`      | root           |
-| All packages — build       | `pnpm all:build`     | root           |
-| All packages — typecheck   | `pnpm all:typecheck` | root           |
-| Single package — lint      | `pnpm lint`          | package folder |
-| Single package — build     | `pnpm build`         | package folder |
-| Single package — typecheck | `pnpm typecheck`     | package folder |
+| Scope                      | Command                        | From           |
+| -------------------------- | ------------------------------ | -------------- |
+| All packages — lint        | `rtk pnpm all:lint`            | root           |
+| All packages — build       | `rtk pnpm all:build`           | root           |
+| All packages — typecheck   | `rtk proxy pnpm all:typecheck` | root           |
+| Single package — lint      | `rtk pnpm lint`                | package folder |
+| Single package — build     | `rtk pnpm build`               | package folder |
+| Single package — typecheck | `rtk proxy pnpm typecheck`     | package folder |
 
 **On failure:** Stop. Fix the error. Re-run. Do not stage with `git add` or report to the user until commands pass.
 
 > The repo is a monorepo. Explore `packages/` to discover available packages — never assume their paths.
+
+---
+
+## Typecheck — Run through `rtk proxy`
+
+The `rtk` wrapper of `pnpm typecheck` has emitted `.js`, `.d.ts` and `.map` files into `src/` (observed with rtk 1.4.0 in `packages/cdn/autobuild-server`). This overrides the shared "prefix with `rtk`" wording for typecheck. Only `typecheck` was observed; `all:typecheck` is covered as a precaution.
+
+- ✅ `rtk proxy pnpm typecheck` from a package folder
+- ✅ `rtk proxy pnpm all:typecheck` from the root
+- ❌ `rtk pnpm typecheck` or `rtk pnpm all:typecheck` — emits stray files into `src/`; delete any that appear
 
 ---
 
