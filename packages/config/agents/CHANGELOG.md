@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.10
+
+### Patch Changes
+
+- 59eb124: docs: describe marker-based synchronization and the current list of shared rules.
+
+  style: format the synchronization script and its tests with the shared Prettier configuration.
+
 ## 1.1.9
 
 ### Patch Changes
