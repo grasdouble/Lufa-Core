@@ -24,7 +24,7 @@
     "build": "pnpm build:esm && pnpm build:cjs",
     "build:cjs": "node build.mjs cjs",
     "build:esm": "node build.mjs esm",
-    "dev": "dotenvx run --env-file=.env --env-file=.env.development -- nodemon --exec tsx src/index.ts",
+    "dev": "dotenvx run --env-file=.env --env-file=.env.development -- tsx watch --clear-screen=false \"--include=src/**/*\" src/index.ts",
     "lint": "eslint",
     "prettier:check": "prettier --check .",
     "prettier:write": "prettier --write .",
@@ -37,7 +37,7 @@
       "eslint --fix",
       "prettier --write"
     ],
-    "*.{ts}": [
+    "*.ts": [
       "bash -c 'pnpm typecheck'"
     ],
     "package.json": [
@@ -47,16 +47,8 @@
       "prettier --write"
     ]
   },
-  "dependencies": {
-    "@dotenvx/dotenvx": "^2.38.2",
-    "cors": "^2.8.6",
-    "escape-html": "^1.0.3",
-    "express": "^5.3.0",
-    "express-rate-limit": "^8.7.6",
-    "fs-extra": "^11.4.1",
-    "pacote": "^22.0.2"
-  },
   "devDependencies": {
+    "@dotenvx/dotenvx": "^2.38.2",
     "@grasdouble/lufa_config_eslint": "workspace:^",
     "@grasdouble/lufa_config_prettier": "workspace:^",
     "@grasdouble/lufa_config_tsconfig": "workspace:^",
@@ -67,11 +59,17 @@
     "@types/fs-extra": "^11.0.4",
     "@types/node": "^26.6.12",
     "@types/pacote": "^11.1.8",
+    "cors": "^2.8.6",
     "esbuild": "^0.28.2",
+    "escape-html": "^1.0.3",
     "eslint": "^10.17.0",
-    "nodemon": "^3.1.14",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
+    "fs-extra": "^11.4.1",
+    "pacote": "^22.0.2",
     "prettier": "^3.10.3",
     "sort-package-json": "^4.2.1",
+    "tar": "^8.2.2",
     "tsx": "^4.23.16",
     "typescript": "^7.1.2",
     "typescript-eslint": "^8.77.0"

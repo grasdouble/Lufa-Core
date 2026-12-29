@@ -1,6 +1,6 @@
 import type { CorsOptions } from 'cors';
 import type { NextFunction, Request, Response } from 'express';
-import rateLimit, { ipKeyGenerator } from 'express-rate-limit';
+import { ipKeyGenerator, rateLimit } from 'express-rate-limit';
 
 // List of allowed domains
 export const whitelist: string[] = [
@@ -34,7 +34,7 @@ export const corsOptions: CorsOptions = {
       callback(new CorsError('Access denied by CORS policy'));
     }
   },
-  methods: ['GET', 'POST', 'PUT', 'DELETE'], // Allowed HTTP methods
+  methods: ['GET', 'HEAD'], // Allowed HTTP methods
   allowedHeaders: ['Content-Type', 'Authorization'], // Allowed headers
 };
 
@@ -50,6 +50,18 @@ export const getRateLimiter = (options: { limit?: number; windowMs?: number } = 
     standardHeaders: true,
     legacyHeaders: false,
   });
+
+// Browsers must not reinterpret package files as another content type
+export const noSniffMiddleware = (_req: Request, res: Response, next: NextFunction): void => {
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  next();
+};
+
+// Package files opened as documents must not run scripts with the CDN's origin
+export const sandboxMiddleware = (_req: Request, res: Response, next: NextFunction): void => {
+  res.setHeader('Content-Security-Policy', 'sandbox');
+  next();
+};
 
 // Middleware to prevent search engine indexing
 export const noIndexMiddleware = (_req: Request, res: Response, next: NextFunction): void => {
