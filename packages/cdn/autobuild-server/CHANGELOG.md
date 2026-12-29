@@ -1,5 +1,11 @@
 # @grasdouble/cdn_autobuild-server
 
+## 2.1.2
+
+### Patch Changes
+
+- c7d75f9: docs: fix the request examples in the README, which pointed to export paths that do not exist.
+
 ## 2.1.1
 
 ### Patch Changes
