@@ -1,5 +1,11 @@
 # @grasdouble/cdn_autobuild-server
 
+## 2.1.1
+
+### Patch Changes
+
+- 5979850: fix: stop serving exact versions as immutable. A browser could keep a response without CORS headers for a year and then fail to import the module. Package files are revalidated on every use again; browsers that already stored such a response need their cache cleared.
+
 ## 2.1.0
 
 ### Minor Changes
