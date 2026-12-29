@@ -40,6 +40,19 @@ export async function validateDocs(root) {
   } catch {
     errors.push('Invalid package.json');
   }
+  for (const [name, tool, badge] of [
+    ['Node.js', 'nodejs', 'node'],
+    ['pnpm', 'pnpm', 'pnpm'],
+  ]) {
+    const expected = tools.match(new RegExp(`^${tool}\\s+(\\d+)`, 'm'))?.[1];
+    const documented = [
+      ...readme.matchAll(new RegExp(`badge/${badge}-(\\d+)`, 'g')),
+      ...readme.matchAll(new RegExp(`\\[${name}\\]\\([^)]*\\)\\s+(\\d+)\\.x`, 'g')),
+    ];
+    for (const major of new Set(documented.map((match) => match[1]))) {
+      if (major !== expected) errors.push(`README.md documents ${name} ${major}, but .tool-versions pins ${expected}`);
+    }
+  }
   for (const [file, content] of [
     ['README.md', readme],
     ['AGENTS.md', agents],

@@ -13,13 +13,12 @@
  *   pnpm dlx @grasdouble/lufa_config_agents
  *   lufa-agents-sync --local ../Lufa-Core     (use a local clone instead of the published version)
  */
+import { readFileSync, realpathSync, writeFileSync } from 'node:fs';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-import { readFileSync, writeFileSync, realpathSync } from 'node:fs'
-import { resolve, dirname } from 'node:path'
-import { fileURLToPath } from 'node:url'
-
-export const BEGIN_MARKER = '<!-- BEGIN:AGENTS.shared -->'
-export const END_MARKER = '<!-- END:AGENTS.shared -->'
+export const BEGIN_MARKER = '<!-- BEGIN:AGENTS.shared -->';
+export const END_MARKER = '<!-- END:AGENTS.shared -->';
 
 /**
  * Builds the replacement block to inject between the markers.
@@ -30,8 +29,8 @@ export const END_MARKER = '<!-- END:AGENTS.shared -->'
 export function buildBlock(sharedContent, version) {
   const header =
     `${BEGIN_MARKER}\n` +
-    `<!-- source: @grasdouble/lufa_config_agents@${version} — DO NOT EDIT this block manually, run \`pnpm sync:agents\` -->`
-  return `${header}\n\n${sharedContent}\n\n${END_MARKER}`
+    `<!-- source: @grasdouble/lufa_config_agents@${version} — DO NOT EDIT this block manually, run \`pnpm sync:agents\` -->`;
+  return `${header}\n\n${sharedContent}\n\n${END_MARKER}`;
 }
 
 /**
@@ -46,8 +45,8 @@ export function buildBlock(sharedContent, version) {
 export function injectSharedBlock(agentsMd, sharedContent, version) {
   // Locate markers — search END after BEGIN to avoid matching a stale marker
   // inside a code block or documentation snippet that precedes the actual pair.
-  const beginIdx = agentsMd.indexOf(BEGIN_MARKER)
-  const endIdx = beginIdx === -1 ? -1 : agentsMd.indexOf(END_MARKER, beginIdx + BEGIN_MARKER.length)
+  const beginIdx = agentsMd.indexOf(BEGIN_MARKER);
+  const endIdx = beginIdx === -1 ? -1 : agentsMd.indexOf(END_MARKER, beginIdx + BEGIN_MARKER.length);
 
   if (beginIdx === -1 || endIdx === -1) {
     throw new Error(
@@ -55,15 +54,15 @@ export function injectSharedBlock(agentsMd, sharedContent, version) {
         `Add the following markers where you want the shared rules injected:\n\n` +
         `${BEGIN_MARKER}\n` +
         `${END_MARKER}`
-    )
+    );
   }
 
-  const block = buildBlock(sharedContent, version)
-  const before = agentsMd.slice(0, beginIdx)
-  const after = agentsMd.slice(endIdx + END_MARKER.length)
-  const updated = `${before}${block}${after}`
+  const block = buildBlock(sharedContent, version);
+  const before = agentsMd.slice(0, beginIdx);
+  const after = agentsMd.slice(endIdx + END_MARKER.length);
+  const updated = `${before}${block}${after}`;
 
-  return { updated, changed: updated !== agentsMd }
+  return { updated, changed: updated !== agentsMd };
 }
 
 /**
@@ -72,86 +71,82 @@ export function injectSharedBlock(agentsMd, sharedContent, version) {
  * @returns {string|null}
  */
 function parseLocalFlag() {
-  const args = process.argv.slice(2)
-  const idx = args.indexOf('--local')
-  if (idx === -1) return null
-  const value = args[idx + 1]
+  const args = process.argv.slice(2);
+  const idx = args.indexOf('--local');
+  if (idx === -1) return null;
+  const value = args[idx + 1];
   if (!value || value.startsWith('--')) {
-    console.error('❌ --local requires a path argument: --local <path-to-lufa-core>')
-    process.exit(1)
+    console.error('❌ --local requires a path argument: --local <path-to-lufa-core>');
+    process.exit(1);
   }
-  return resolve(process.cwd(), value)
+  return resolve(process.cwd(), value);
 }
 
 function main() {
-  const __dirname = dirname(fileURLToPath(import.meta.url))
-  const localOverride = parseLocalFlag()
+  const __dirname = dirname(fileURLToPath(import.meta.url));
+  const localOverride = parseLocalFlag();
 
   // When --local <path> is provided, read AGENTS.shared.md from the local clone.
   // Otherwise fall back to the copy bundled with the installed/running package.
-  const PACKAGE_DIR = localOverride
-    ? resolve(localOverride, 'packages/config/agents')
-    : resolve(__dirname, '..')
+  const PACKAGE_DIR = localOverride ? resolve(localOverride, 'packages/config/agents') : resolve(__dirname, '..');
 
-  const SHARED_MD = resolve(PACKAGE_DIR, 'AGENTS.shared.md')
-  const PACKAGE_JSON = resolve(PACKAGE_DIR, 'package.json')
-  const AGENTS_MD = resolve(process.cwd(), 'AGENTS.md')
+  const SHARED_MD = resolve(PACKAGE_DIR, 'AGENTS.shared.md');
+  const PACKAGE_JSON = resolve(PACKAGE_DIR, 'package.json');
+  const AGENTS_MD = resolve(process.cwd(), 'AGENTS.md');
 
-  let sharedContent, version, agentsMd
+  let sharedContent, version, agentsMd;
 
   try {
-    sharedContent = readFileSync(SHARED_MD, 'utf8').trimEnd()
+    sharedContent = readFileSync(SHARED_MD, 'utf8').trimEnd();
   } catch {
-    console.error(`❌ Cannot read AGENTS.shared.md from ${SHARED_MD}`)
-    process.exit(1)
+    console.error(`❌ Cannot read AGENTS.shared.md from ${SHARED_MD}`);
+    process.exit(1);
   }
 
   try {
-    const raw = JSON.parse(readFileSync(PACKAGE_JSON, 'utf8')).version
+    const raw = JSON.parse(readFileSync(PACKAGE_JSON, 'utf8')).version;
     if (localOverride) {
-      version = `local@${raw}`
+      version = `local@${raw}`;
     } else {
       // When running from the source repo itself, PACKAGE_DIR is not inside node_modules.
       // Installed packages always live under node_modules/.pnpm/...
-      const isSourceRepo = !PACKAGE_DIR.includes('node_modules')
-      version = isSourceRepo ? 'local' : raw
+      const isSourceRepo = !PACKAGE_DIR.includes('node_modules');
+      version = isSourceRepo ? 'local' : raw;
     }
   } catch {
-    console.error(`❌ Cannot read package.json from ${PACKAGE_JSON}`)
-    process.exit(1)
+    console.error(`❌ Cannot read package.json from ${PACKAGE_JSON}`);
+    process.exit(1);
   }
 
   try {
-    agentsMd = readFileSync(AGENTS_MD, 'utf8')
+    agentsMd = readFileSync(AGENTS_MD, 'utf8');
   } catch {
     console.error(
       `❌ Cannot read AGENTS.md in ${process.cwd()}\n` +
         `   Make sure you run this command from the root of your repository.`
-    )
-    process.exit(1)
+    );
+    process.exit(1);
   }
 
-  let result
+  let result;
   try {
-    result = injectSharedBlock(agentsMd, sharedContent, version)
+    result = injectSharedBlock(agentsMd, sharedContent, version);
   } catch (err) {
-    console.error(`❌ ${err.message}`)
-    process.exit(1)
+    console.error(`❌ ${err.message}`);
+    process.exit(1);
   }
 
   if (!result.changed) {
-    console.log(
-      `✅ AGENTS.md is already up to date (@grasdouble/lufa_config_agents@${version}).`
-    )
-    return
+    console.log(`✅ AGENTS.md is already up to date (@grasdouble/lufa_config_agents@${version}).`);
+    return;
   }
 
-  writeFileSync(AGENTS_MD, result.updated, 'utf8')
-  console.log(`✅ AGENTS.md synced from @grasdouble/lufa_config_agents@${version}.`)
+  writeFileSync(AGENTS_MD, result.updated, 'utf8');
+  console.log(`✅ AGENTS.md synced from @grasdouble/lufa_config_agents@${version}.`);
 }
 
 // Only run when invoked directly (not imported as a module).
 // realpathSync is required to resolve pnpm symlinks before comparing paths.
 if (process.argv[1] && realpathSync(fileURLToPath(import.meta.url)) === realpathSync(resolve(process.argv[1]))) {
-  main()
+  main();
 }

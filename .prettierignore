@@ -17,9 +17,6 @@ build
 # Generated files
 *.d.ts
 
-#BNAD
-_bmad
-_bmad-output
 #BMAD generated files
 bmad-*
 
